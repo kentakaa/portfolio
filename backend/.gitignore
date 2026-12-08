@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+todo.md
+
 
 # Maven
 target/
@@ -16,7 +18,7 @@ mvn_output.txt
 .idea/
 *.iml
 .vscode/
-
+todo.md
 # OS
 .DS_Store
 Thumbs.db
