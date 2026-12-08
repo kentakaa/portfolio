@@ -3,6 +3,7 @@ package com.portfolio.backend.controller;
 import com.portfolio.backend.dto.ContactSubmissionRequest;
 import com.portfolio.backend.dto.ContactSubmissionResponse;
 import com.portfolio.backend.service.ContactSubmissionService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -21,7 +22,7 @@ public class ContactSubmissionController {
 
     @PostMapping
     public ResponseEntity<ContactSubmissionResponse> submit(
-            @RequestBody ContactSubmissionRequest request) {
+            @Valid @RequestBody ContactSubmissionRequest request) {
         ContactSubmissionResponse response = service.submit(request);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }

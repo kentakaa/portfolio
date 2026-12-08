@@ -8,15 +8,16 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {
 
-    @Value("${cors.origin:http://127.0.0.1:3000}")
+    @Value("${cors.origin:http://127.0.0.1:3000,https://arshad-developer-portfolio.netlify.app/}")
     private String corsOrigin;
     
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("actautor/health")
+        registry.addMapping("/**")
                 .allowedOrigins(corsOrigin.split(","))
                 .allowedMethods("GET", "POST", "OPTIONS")
-                .allowedHeaders("Content-Type", "Authorization")
-                .allowCredentials(false);
+                .allowedHeaders("*")
+                .allowCredentials(false)
+                .maxAge(3600);
     }
 }
