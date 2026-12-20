@@ -187,7 +187,7 @@
           </div>
           <div class="about__card" data-reveal>
             <span class="about__card-label">Shipped</span>
-            <p>3 production systems deployed end-to-end &mdash; On Render, InfinityFree, Netlify.</p>
+            <p>2 production systems deployed end-to-end &mdash; On Render, InfinityFree, Netlify.</p>
           </div>
           <div class="about__card" data-reveal>
             <span class="about__card-label">Now</span>
@@ -346,7 +346,53 @@
         </a>
       </article>
     </section>
-
+<!-- Project 3: RAG -->
+ <article class="proj proj--featured" data-reveal>
+        <a class="proj__visual" href="https://github.com/kentakaa/Retrieval-Augmented-Generation"
+          target="_blank" rel="noopener" aria-label="Source of retrieval-augmented generation pipeline">
+          <!-- CSS mockup: RAG pipeline -->
+          <div class="mock mock--rag" aria-hidden="true">
+            <div class="mock__chrome">
+              <span class="mock__url">github.com/kentakaa/Retrieval-Augmented-Generation</span>
+            </div>
+            <div class="rag">
+              <div class="rag__step"><span class="rag__k">ingest</span><span>documents &rarr; chunks</span></div>
+              <div class="rag__arrow">&darr;</div>
+              <div class="rag__step"><span class="rag__k">embed</span><span>MiniLM all-MiniLM-L6-v2</span></div>
+              <div class="rag__arrow">&darr;</div>
+              <div class="rag__step"><span class="rag__k">store</span><span>ChromaDB vectors</span></div>
+              <div class="rag__arrow">&darr;</div>
+              <div class="rag__step"><span class="rag__k">retrieve</span><span>similarity search, top-k chunks</span></div>
+              <div class="rag__arrow">&darr;</div>
+              <div class="rag__step rag__step--on"><span class="rag__k">answer</span><span>Gemini, grounded in retrieved context</span></div>
+            </div>
+          </div>
+        </a>
+        <div class="proj__body">
+          <div class="proj__num">03</div>
+          <h3 class="proj__title">Retrieval-Augmented Generation Pipeline</h3>
+          <p class="proj__desc">
+            An end-to-end RAG system in Python. Documents are loaded, chunked and embedded locally
+            with MiniLM, stored in ChromaDB, and retrieved by similarity search so the LLM answers
+            from the retrieved context instead of guessing. Built to understand every stage of the
+            pipeline directly, not through a hosted wrapper.
+          </p>
+          <div class="proj__stack">
+            <span>Python</span><span>LangChain</span><span>ChromaDB</span><span>MiniLM
+              Embeddings</span><span>Gemini</span>
+          </div>
+          <div class="proj__links">
+            <a href="https://github.com/kentakaa/Retrieval-Augmented-Generation" target="_blank" rel="noopener"
+              class="link-arrow" data-cta>
+              <span>Source</span>
+              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path d="M3 13L13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
     <!-- ===================== STACK ===================== -->
     <section class="stack" id="stack" data-section>
       <div class="section__head" data-reveal>

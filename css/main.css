@@ -1098,6 +1098,53 @@ ul {
   display: flex;
   flex-direction: column;
 }
+
+/*rag mockup*/
+/* ---- RAG mockup ---- */
+.mock--rag .rag {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 340px;
+  padding: 1.25rem;
+  background: var(--bg-2);
+}
+.rag__step {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.rag__step--on {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.rag__k {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  min-width: 4.5rem;
+}
+.rag__arrow {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+
+
+
+
+
 .kpi__n {
   font-family: var(--font-display);
   font-size: 1rem;
