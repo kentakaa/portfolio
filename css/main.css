@@ -1436,7 +1436,11 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding-left: 98px;
+  justify-content: center;
+}
+.contact__form-btn:disabled {
+  opacity: 1;
+  cursor: default;
 }
 .contact__form-btn:hover {
   background: var(--accent-dim);
@@ -1450,20 +1454,6 @@ ul {
 }
 .contact__form-btn-loading {
   display: none;
-  width: 100%;
-  max-width: 300px;
-  margin-inline: auto;
-  margin-top: var(--s-4);
-  padding: 0.8rem 1.3rem;
-  border: none;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  background: var(--accent);
-  color: var(--bg);
-  cursor: default;
 }
 .contact__form-success {
   color: var(--accent);
