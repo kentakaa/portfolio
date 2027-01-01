@@ -6,8 +6,8 @@
 <meta name="description" content="Arshad — Backend Engineer. Java/Spring Boot systems built end-to-end and deployed to production." />
 <meta name="theme-color" content="#0a0c10" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" type="image/png" href="assets/favicon.svg" />
-<title>Arshad — Backend Developer</title>
+ <link rel="icon" type="image/png" href="assets/favicon.svg" />
+<title>Arshad — Backend Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -460,14 +460,17 @@ section{padding:clamp(96px,12vw,152px) 0 0}
 
     <form class="cform" id="cform" data-reveal>
       <div class="cform-grid">
-        <label class="field"><span>Name</span><input type="text" id="fName" autocomplete="name" required placeholder="Your name" /></label>
-        <label class="field"><span>Email</span><input type="email" id="fEmail" autocomplete="email" required placeholder="you@company.com" /></label>
-        <label class="field full"><span>Subject</span><input type="text" id="fSubject" required placeholder="Backend internship opportunity" /></label>
-        <label class="field full"><span>Message</span><textarea id="fMessage" rows="4" required placeholder="Tell me about the role or the system…"></textarea></label>
+        <label class="field"><span>Name</span><input type="text" id="fName" name="name" autocomplete="name" required placeholder="Your name" /></label>
+        <label class="field"><span>Email</span><input type="email" id="fEmail" name="email" autocomplete="email" required placeholder="you@company.com" /></label>
+        <label class="field full"><span>Subject</span><input type="text" id="fSubject" name="subject" required placeholder="Backend internship opportunity" /></label>
+        <label class="field full"><span>Message</span><textarea id="fMessage" name="message" rows="4" required placeholder="Tell me about the role or the system…"></textarea></label>
       </div>
-      <button class="btn btn-primary" type="submit">Send via email
-        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <p class="cform-note">Opens your mail app with the message ready to send.</p>
+      <button class="btn btn-primary" type="submit" id="cformBtn">
+        <span class="cform-btn-text">Send message
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="cform-btn-loading" style="display:none;">Sending…</span>
+      </button>
+      <p class="cform-status" id="cformStatus" role="status" aria-live="polite"></p>
     </form>
 
     <div class="contact-links" data-reveal>
@@ -483,7 +486,7 @@ section{padding:clamp(96px,12vw,152px) 0 0}
 <footer>
   <div class="wrap foot">
     <span>© 2027 Arshad</span>
-    
+    <span class="foot-mid">Built end-to-end · deployed to production</span>
     <a href="#hero">Back to top ↑</a>
   </div>
 </footer>
@@ -604,7 +607,14 @@ section{padding:clamp(96px,12vw,152px) 0 0}
   border:1px solid var(--line);border-radius:9px;padding:14px 16px;min-height:52px;transition:border-color .25s;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:#4c545f}
 .field input:focus,.field textarea:focus{outline:none;border-color:rgba(168,197,214,.6)}
-.cform-note{color:var(--faint);font-size:.88rem;margin-top:16px}
+.cform-btn-text{display:inline-flex;align-items:center;gap:10px}
+.cform button[disabled]{opacity:.65;cursor:wait}
+.cform-status{font-size:.92rem;margin-top:16px}
+.cform-status:empty{display:none}
+.cform-status.success{color:var(--accent)}
+.cform-status.error{color:#d8a7a7}
+.field-error{color:#d8a7a7;font-size:.82rem;line-height:1.5}
+.field.has-error input,.field.has-error textarea{border-color:rgba(216,167,167,.55)}
 .contact-links{display:flex;gap:34px;flex-wrap:wrap;margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}
 .contact-links a{font-weight:600;font-size:.96rem;color:var(--muted);min-height:44px;
   display:inline-flex;align-items:center;transition:color .25s}
@@ -817,20 +827,103 @@ footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + max(env(safe-
     }
   });
 
-  /* ---------- contact form -> mailto ---------- */
-  document.getElementById("cform").addEventListener("submit", function(e){
+  /* ---------- contact form -> Spring Boot backend ---------- */
+  var cform = document.getElementById("cform");
+  var cformBtn = document.getElementById("cformBtn");
+  var cformBtnText = cformBtn.querySelector(".cform-btn-text");
+  var cformBtnLoading = cformBtn.querySelector(".cform-btn-loading");
+  var cformStatus = document.getElementById("cformStatus");
+  var cformFields = cform.querySelectorAll("input[name], textarea[name]");
+
+  function setSending(sending){
+    cformBtn.disabled = sending;
+    cformBtnText.style.display = sending ? "none" : "inline-flex";
+    cformBtnLoading.style.display = sending ? "inline-block" : "none";
+  }
+  function showStatus(message, kind){
+    cformStatus.textContent = message;
+    cformStatus.className = "cform-status" + (kind ? " " + kind : "");
+  }
+  function clearFieldErrors(){
+    cform.querySelectorAll(".field-error").forEach(function(el){ el.remove(); });
+    cform.querySelectorAll(".field.has-error").forEach(function(el){
+      el.classList.remove("has-error");
+    });
+  }
+  function showFieldError(field, message){
+    var wrap = field.closest(".field");
+    if (!wrap) return;
+    wrap.classList.add("has-error");
+    var errorEl = document.createElement("small");
+    errorEl.className = "field-error";
+    errorEl.textContent = message;
+    wrap.appendChild(errorEl);
+  }
+  cformFields.forEach(function(field){
+    field.addEventListener("input", function(){
+      var wrap = field.closest(".field");
+      if (!wrap) return;
+      wrap.classList.remove("has-error");
+      var errorEl = wrap.querySelector(".field-error");
+      if (errorEl) errorEl.remove();
+    });
+  });
+
+  cform.addEventListener("submit", function(e){
     e.preventDefault();
-    var name = document.getElementById("fName").value.trim();
-    var email = document.getElementById("fEmail").value.trim();
-    var subject = document.getElementById("fSubject").value.trim();
-    var message = document.getElementById("fMessage").value.trim();
-    var body = message + "\n\n— " + name + " (" + email + ")";
-    var a = document.createElement("a");
-    a.href = "mailto:arshad9922ali@gmail.com?subject=" +
-      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    clearFieldErrors();
+    showStatus("", "");
+
+    var formData = new FormData(cform);
+    var body = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      subject: formData.get("subject"),
+      message: formData.get("message")
+    };
+
+    // No early timeout: the Render backend can take a while to cold-start.
+    setSending(true);
+    fetch("https://portfolio-iesx.onrender.com/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function(response){
+      if (response.ok) {
+        showStatus("Your message has been sent. Thank you!", "success");
+        cform.reset();
+        return;
+      }
+      if (response.status === 400) {
+        return response.json().then(function(errorData){
+          var shown = false;
+          if (errorData && errorData.errors) {
+            cformFields.forEach(function(field){
+              var message = errorData.errors[field.name];
+              if (message) { showFieldError(field, message); shown = true; }
+            });
+          }
+          if (!shown) {
+            showStatus(
+              (errorData && errorData.message) || "Please check your details and try again.",
+              "error"
+            );
+          }
+        }).catch(function(){
+          showStatus("Please check your details and try again.", "error");
+        });
+      }
+      if (response.status === 429) {
+        var retryAfter = response.headers.get("Retry-After") || "60";
+        showStatus("Too many submissions. Please try again in " + retryAfter + " seconds.", "error");
+        return;
+      }
+      showStatus("Something went wrong. Please try again later.", "error");
+    }).catch(function(){
+      showStatus("Something went wrong. Please try again later.", "error");
+    }).then(function(){
+      setSending(false);
+    });
   });
 })();
 </script>
